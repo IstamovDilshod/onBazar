@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Bazar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Brend (Logotip) stili */
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #2d3436 !important;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+}
+@import url('https://googleapis.com');
+
+.logo-text {
+    font-family: 'Poppins', sans-serif; /* Zamonaviy va qalin shrift */
+    font-size: 28px;
+    letter-spacing: -1px;
+    text-decoration: none !important;
+    display: flex;
+    align-items: center;
+}
+
+/* "on" qismi uchun - moviy/ko'k rang va fon effekti */
+.logo-on {
+    color: #ffffff;
+    background-color: #0d6efd; /* Bootstrap primary ko'k rangi */
+    padding: 0 8px;
+    border-radius: 6px;
+    margin-right: 2px;
+    transition: all 0.3s ease;
+}
+
+/* "Bazar" qismi uchun - to'q kulrang/qora */
+.logo-bazar {
+    color: #212529;
+    transition: all 0.3s ease;
+}
+
+/* Sichqoncha ustiga kelganda effekt */
+.logo-text:hover .logo-on {
+    background-color: #ffc107; /* Sariq/oltin rangga o'zgaradi */
+    color: #000;
+    transform: translateY(-2px);
+}
+
+.logo-text:hover .logo-bazar {
+    color: #0d6efd;
+    transform: translateY(-2px);
+}
+.ms-auto a:hover {
+    margin-left: auto !important;
+    background-color: #0d6efd;
+    color: white;
+
+}
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand logo-text" href="/">
+            <span class="logo-on">on</span><span class="logo-bazar">Bazar</span>
+        </a>
+
+        <div class="ms-auto">
+            <a href="{% url 'cart' %}" class="btn btn-outline-light">Cart</a>
+        </div>
+    </div>
+</nav>
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

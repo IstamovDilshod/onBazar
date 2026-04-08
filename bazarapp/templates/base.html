@@ -1,0 +1,324 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Document</title>
+    <style>
+    /* Umumiy fon va shrift */
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Navigatsiya paneli */
+    .navbar {
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+
+    /* Mahsulot kartochkalari */
+    .card {
+        border: none;
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden;
+        height: 100%;
+        margin-bottom: 20px;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    /* Rasm stili */
+    .card-img-top {
+        height: 200px;
+        object-fit: cover; /* Rasmni cho'zmasdan sig'diradi */
+        transition: transform 0.5s ease;
+    }
+
+    .card:hover .card-img-top {
+        transform: scale(1.05);
+    }
+
+    /* Kartochka matni */
+    .card-body {
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    .card-title {
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+    }
+
+    .card-text {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+
+    /* Narx tugmasi */
+    .btn-primary {
+        background-color: #007bff;
+        border: none;
+        border-radius: 25px;
+        padding: 8px 20px;
+        font-weight: 600;
+        transition: background 0.3s;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+
+    /* Konteyner uchun qo'shimcha joy */
+    .container-fluid-custom {
+        padding: 0 5%;
+    }
+    /* Navbar umumiy stili */
+.navbar {
+    background: rgba(255, 255, 255, 0.9) !important; /* Shishasimon fon */
+    backdrop-filter: blur(10px); /* Orqa fonni xiralashtirish */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 15px 0;
+    transition: all 0.3s ease;
+}
+
+/* Brend (Logotip) stili */
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #2d3436 !important;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+}
+
+/* Menyu elementlari (Kategoriyalar) */
+.nav-link {
+    font-weight: 500;
+    color: #636e72 !important;
+    margin: 0 10px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #0984e3 !important; /* Moviy rang */
+}
+
+/* Pastki chiziq effekti (Hover bo'lganda) */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #0984e3;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Qidiruv inputi */
+.form-control {
+    border-radius: 20px;
+    border: 1px solid #dfe6e9;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 4px rgba(9, 132, 227, 0.1);
+    border-color: #0984e3;
+}
+
+/* Qidiruv tugmasi */
+.btn-outline-success {
+    border-radius: 20px;
+    padding: 8px 25px;
+    font-weight: 600;
+    color: #0984e3;
+    border-color: #0984e3;
+}
+
+.btn-outline-success:hover {
+    background-color: #0984e3;
+    border-color: #0984e3;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(9, 132, 227, 0.3);
+}
+
+/* Mobil menyu tugmasi */
+.navbar-toggler {
+    border: none;
+    outline: none !important;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+@import url('https://googleapis.com');
+
+.logo-text {
+    font-family: 'Poppins', sans-serif; /* Zamonaviy va qalin shrift */
+    font-size: 28px;
+    letter-spacing: -1px;
+    text-decoration: none !important;
+    display: flex;
+    align-items: center;
+}
+
+/* "on" qismi uchun - moviy/ko'k rang va fon effekti */
+.logo-on {
+    color: #ffffff;
+    background-color: #0d6efd; /* Bootstrap primary ko'k rangi */
+    padding: 0 8px;
+    border-radius: 6px;
+    margin-right: 2px;
+    transition: all 0.3s ease;
+}
+
+/* "Bazar" qismi uchun - to'q kulrang/qora */
+.logo-bazar {
+    color: #212529;
+    transition: all 0.3s ease;
+}
+
+/* Sichqoncha ustiga kelganda effekt */
+.logo-text:hover .logo-on {
+    background-color: #ffc107; /* Sariq/oltin rangga o'zgaradi */
+    color: #000;
+    transform: translateY(-2px);
+}
+
+.logo-text:hover .logo-bazar {
+    color: #0d6efd;
+    transform: translateY(-2px);
+}
+
+.add-cart{
+    margin-left: 110px;
+    margin-top: -60px;
+}
+
+</style>
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+        <!-- 1- -->
+        <a class="navbar-brand logo-text" href="/">
+            <span class="logo-on">on</span><span class="logo-bazar">Bazar</span>
+        </a>
+        
+
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                {% for category in categories %}
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="{{category.get_absolute_url}}">{{category.name}}</a>
+                </li>
+                {% endfor %}
+            </ul>
+            <form class="d-flex" role="search">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                <button class="btn btn-outline-success" type="submit">Search</button>
+                <br>
+            
+                <a href="{% url 'cart' %}" class="btn btn-outline-primary position-relative"
+                    style="border-radius: 20px;">
+                    🛒
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        {{ cart_count }}
+                    </span>
+                </a>
+             </form>
+        </div>
+    </div>
+</nav>
+
+
+
+
+{% block content %}
+<div class="row g-4">
+    {% for product in products %}
+    <div class="col-12 col-md-6 col-lg-3">
+        <a href="{{ product.get_absolute_url }}" style="text-decoration: none; color: black;">
+        <div class="card h-100">
+            <!-- <img src="{{ product.image.url }}" class="card-img-top" alt="..."> -->
+            <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="{{ product.image.url }}" class="d-block w-100" alt="...">
+                    </div>
+                    {% if product.image1 %}
+                    <div class="carousel-item">
+                        <img src="{{ product.image1.url }}" class="d-block w-100" alt="...">
+                    </div>
+                    {% endif %}
+                    {% if product.image2 %}
+                    <div class="carousel-item">
+                        <img src="{{ product.image2.url }}" class="d-block w-100" alt="...">
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text">{{ product.stock }}</p>
+                <p class="card-text">{{ product.price }} $</p>
+                
+            </div>
+            <div class="add-cart">
+                <form action="{% url 'add_to_cart' product.slug %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="product_id" value="{{ product.id }}">
+                    <button type="submit" class="btn btn-primary">Add to Cart</button>
+                </form>
+                <br><br>
+            </div>
+        </div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+    <script>
+        const myCarouselElement = document.querySelector('#myCarousel')
+
+const carousel = new bootstrap.Carousel(myCarouselElement, {
+  interval: 1000,
+  touch: false
+})
+    </script>
+</body>
+
+</html>
